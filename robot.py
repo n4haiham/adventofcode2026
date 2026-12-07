@@ -1,19 +1,20 @@
+with open("robot.txt", "r", encoding="utf-8") as file:
+	instructions = file.read().strip()
+# instructions = "roygbv"
+trail = "roygbv" #always the same
 
-
-trail = 'roygbv'
-
-with open("robot.txt", "r") as file:
-	contents = file.readlines()
-
+trail_pos = 0
 total_traveled = 0
-for line in contents:
-	for character in line:
-		print(character)
-		if character in trail:
-            total_traveled += 1
-            print(f"Found {character} in trail, total traveled: {total_traveled}")
-		
 
-# roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv
-# sample program: gogvb
+for instruction in instructions:
+	while instruction != trail[trail_pos]:
+		trail_pos = (trail_pos + 1) % len(trail)
+		total_traveled += 1
+	
+	trail_pos = (trail_pos + 1) % len(trail)
+	total_traveled += 1
+   
+
+
+print(f"Total traveled: {total_traveled - 1}")
 
